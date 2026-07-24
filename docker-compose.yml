@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - REDIS_URL=redis://redis:6379/0
+      - RATE_LIMIT_RPS=5.0
+      - RATE_LIMIT_BURST=10
+      - MAX_CONCURRENCY=10
+      - DEFAULT_CACHE_TTL_SEC=300
+      - MAX_RESPONSE_SIZE_BYTES=2097152
+      - OUTBOUND_TIMEOUT_SEC=4.0
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
