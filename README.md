@@ -174,3 +174,9 @@ pip install -r requirements.txt
 PYTHONPATH=. pytest -v
 ```
 All tests should pass.
+
+---
+
+## 🤖 AI Usage
+
+AI tools were used to assist with brainstorming, debugging, improving code quality, generating documentation, and refining the project structure. All architectural decisions, feature implementation, testing, and final integration were reviewed, understood, and completed by me.
